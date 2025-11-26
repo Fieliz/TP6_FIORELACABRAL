@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú 3 - Proyectos</title>
+    <link rel="stylesheet" href="../statics/styles.css">
+    <style>
+        .tabs {
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid #ddd;
+            margin-top: 20px;
+        }
+        .tab-link {
+            padding: 15px 30px;
+            cursor: pointer;
+            background-color: #f1f1f1;
+            border: 1px solid #ccc;
+            border-bottom: none;
+            margin-right: 5px;
+            border-radius: 10px 10px 0 0;
+            font-weight: bold;
+            color: #555;
+            text-decoration: none;
+        }
+        .tab-link:hover { background-color: #ddd; }
+        .tab-link.active {
+            background-color: white;
+            color: #e74c3c;
+            border-bottom: 2px solid white;
+            margin-bottom: -2px;
+        }
+        .tab-content {
+            border: 1px solid #ddd;
+            border-top: none;
+            padding: 30px;
+            background: white;
+            margin: 0 auto;
+            width: 70%;
+            text-align: left;
+            display: none;
+        }
+        .tab-content.active-content { display: block; }
+    </style>
+</head>
+<body>
+    <h1>Proyectos Populares</h1>
+    
+    <div class="tabs">
+        <a href="../index.html" class="tab-link">Inicio</a>
+        <div class="tab-link" data-tab="granny">Granny Squares</div>
+        <div class="tab-link" data-tab="amigurumis">Amigurumis</div>
+        <div class="tab-link" data-tab="ropa">Ropa</div>
+    </div>
+    
+    <div class="tab-content" id="granny">
+        <h2 style="color: #e74c3c;">El Clásico "Granny Square"</h2>
+        <p>Los "cuadros de la abuela" son el proyecto perfecto para aprovechar restos de lana.</p>
+        <h3>¿Por qué son tan populares?</h3>
+        <ul>
+            <li><strong>Versátiles:</strong> Puedes unirlos para hacer mantas, bolsos, chalecos o cojines.</li>
+            <li><strong>Portátiles:</strong> Al ser piezas pequeñas, puedes llevar tu tejido en la cartera e ir avanzando de a poco.</li>
+            <li><strong>Coloridos:</strong> Permiten infinitas combinaciones de colores.</li>
+        </ul>
+        <hr>
+        <p><em>¿Sabías que?</em> El diseño clásico comienza con un anillo mágico y grupos de 3 varetas.</p>
+    </div>
+
+    <div class="tab-content" id="amigurumis">
+        <h2 style="color: #e74c3c;">Amigurumis Tiernos</h2>
+        <p>Los amigurumis son muñecos tejidos en crochet, muy populares gracias a su encanto kawaii.</p>
+        <ul>
+            <li><strong>Perfectos para regalar:</strong> Hechos a mano, únicos e inolvidables.</li>
+            <li><strong>Aprendizaje divertido:</strong> Permiten practicar aumentos y disminuciones.</li>
+            <li><strong>Creatividad al máximo:</strong> Puedes diseñar tus propios personajes.</li>
+        </ul>
+        <hr>
+        <p><em>Tip:</em> Usa un crochet pequeño para evitar huecos entre puntos.</p>
+    </div>
+
+    <div class="tab-content" id="ropa">
+        <h2 style="color: #e74c3c;">Ropa Tejida</h2>
+        <p>Chales, tops, sweaters y mucho más. ¡La ropa tejida está de moda!</p>
+        <ul>
+            <li><strong>Personalizable:</strong> A tu medida y estilo.</li>
+            <li><strong>Duradera:</strong> Con lanas adecuadas, duran años.</li>
+            <li><strong>Elegante:</strong> Ideal para moda artesanal.</li>
+        </ul>
+        <hr>
+        <p><em>Consejo:</em> Usa algodón para ropa de verano y lana merino para invierno.</p>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-link[data-tab]');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                contents.forEach(c => c.classList.remove('active-content'));
+                document.getElementById(tab.dataset.tab).classList.add('active-content');
+            });
+        });
+
+        tabs[0].click();
+    </script>
+</body>
+</html>

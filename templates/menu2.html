@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú 2 - Puntos Básicos</title>
+    <link rel="stylesheet" href="../statics/styles.css">
+    <style>
+        .layout-container { display: flex; height: 100vh; }
+        .sidebar {
+            width: 200px;
+            background-color: #6c5ce7;
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .sidebar a, .sidebar div[data-tab] {
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            width: 100%;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .sidebar a:hover, .sidebar div[data-tab]:hover { 
+            background-color: #a29bfe; padding-left: 25px;
+        }
+        .sidebar .active-tab {
+            background-color: #a29bfe;
+            font-weight: bold;
+        }
+
+        .content { flex: 1; padding: 40px; text-align: left; }
+
+        .stitch-card {
+            background: #fdfdfd;
+            border-left: 5px solid #6c5ce7;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active-content { display: block; }
+    </style>
+</head>
+<body style="margin:0;">
+    <div class="layout-container">
+
+        <nav class="sidebar">
+            <h3 style="color:white;">Guía de Puntos</h3>
+            <a href="../index.html">Inicio</a>
+            <div data-tab="cadeneta">Cadeneta</div>
+            <div data-tab="bajo">Punto Bajo</div>
+            <div data-tab="alto">Punto Alto</div>
+        </nav>
+
+        <div class="content">
+
+            <div class="tab-content" id="cadeneta">
+                <h1>Punto Cadeneta (pc)</h1>
+                <p>Domina este punto y podrás comenzar cualquier tejido.</p>
+
+                <div class="stitch-card">
+                    <h3>¿Qué es?</h3>
+                    <p>Es la base de todo tejido. Sirve para iniciar la labor o crear espacios al aire.</p>
+                </div>
+                <div class="stitch-card">
+                    <h3>Dato útil</h3>
+                    <p>Si queda muy ajustada, el tejido se encoge y se deforma.</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="bajo">
+                <h1>Punto Bajo / Medio Punto (pb)</h1>
+                <p>Es el punto fundamental para Amigurumis.</p>
+
+                <div class="stitch-card">
+                    <h3>¿Qué hace?</h3>
+                    <p>Crea un tejido denso, firme y sin huecos.</p>
+                </div>
+                <div class="stitch-card">
+                    <h3>Tip recomendado</h3>
+                    <p>Siempre inserta bien la aguja para evitar puntos torcidos.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="alto">
+                <h1>Punto Alto / Vareta (pa)</h1>
+                <p>Ideal para prendas que avanzan rápido y quedan suaves.</p>
+
+                <div class="stitch-card">
+                    <h3>¿Qué lo hace especial?</h3>
+                    <p>Es el doble de alto que el punto bajo, lo que agiliza el trabajo.</p>
+                </div>
+                <div class="stitch-card">
+                    <h3>Consejo</h3>
+                    <p>Si tejes muy flojo, el resultado tendrá huecos grandes.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.sidebar div[data-tab]');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => b.classList.remove('active-tab'));
+                btn.classList.add('active-tab');
+
+                contents.forEach(c => c.classList.remove('active-content'));
+                document.getElementById(btn.dataset.tab).classList.add('active-content');
+            });
+        });
+
+        tabButtons[0].click();
+    </script>
+</body>
+</html>
